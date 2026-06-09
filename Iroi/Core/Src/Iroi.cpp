@@ -34,7 +34,6 @@
 #define SYNC_GATE     BUTTON_4
 #define INLEVELRED    BUTTON_5
 #define SHIFT_BUTTON  BUTTON_6
-#define IN_DETEC      BUTTON_7
 
 // ADC3
 #define FILTER_LEVEL  PARAMETER_A
@@ -291,9 +290,6 @@ void setGateValue(uint8_t ch, int16_t value)
     case SHIFT_BUTTON:
         setLed(SHIFT_LED, value);
         break;
-    case IN_DETEC:
-        HAL_GPIO_WritePin(IN_DETEC_GPIO_Port, IN_DETEC_Pin, value ? GPIO_PIN_RESET :  GPIO_PIN_SET);
-        break;
     }
 }
 
@@ -355,8 +351,6 @@ void onSetup()
 
     onChangePin(SYNCIN_Pin);
     onChangePin(RANDOMGATEIN_Pin);
-
-    setGateValue(IN_DETEC, 0);
 
     loadConfiguration();
 }
