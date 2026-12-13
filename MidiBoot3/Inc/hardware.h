@@ -55,6 +55,7 @@
   #define LED2_Pin GPIO_PIN_8
   #define LED2_GPIO_Port GPIOA
   #define USE_SPI_FLASH
+  #define SPI_FLASH_HANDLE             hspi1
 #elif defined OWL_IROI
   #define HARDWARE_VERSION    "OWL Iroi Boot"
   #define HARDWARE_ID         IROI_HARDWARE
