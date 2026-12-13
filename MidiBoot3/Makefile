@@ -36,6 +36,8 @@ else ifeq ($(PLATFORM),Xibeca)
   CPPFLAGS += -DOWL_XIBECA -DUSE_USBD_FS
 else ifeq ($(PLATFORM),Oneiroi)
   CPPFLAGS += -DOWL_ONEIROI -DUSE_USBD_FS
+else ifeq ($(PLATFORM),Iroi)
+  CPPFLAGS += -DOWL_IROI -DUSE_USBD_FS
 else
   $(error Invalid PLATFORM=$(PLATFORM))
 endif
@@ -79,7 +81,7 @@ lock:
 deploy: upload lock
 
 sysex:
-	FirmwareSender -in "Build/${PROJECT}.bin" -flash `crc32 "Build/${PROJECT}.bin"` -save "Build/${PROJECT}.syx"
+	$(FIRMWARESENDER) -in "Build/${PROJECT}.bin" -flash `crc32 "Build/${PROJECT}.bin"` -save "Build/${PROJECT}.syx"
 
 dfu:
 	$(DFUUTIL) -d 0483:df11 -c 1 -i 0 -a 0 -s 0x8000000 -D Build/${PROJECT}.elf
