@@ -212,6 +212,21 @@ int main(void)
   SDRAM_Initialization_Sequence(&hsdram1);
 #endif
 
+#ifdef USE_BKPSRAM
+  /* RTC_BKP_DR1 holds the index of the last loaded patch and is never cleared
+   * while the patch runs. bootstrap() refuses to start that patch again if DR1
+   * still holds it, which is meant to break watchdog crash loops. But the
+   * backup domain also survives short power cycles and brown-out resets, so a
+   * normal power-up could hit the guard and land in ERROR_MODE (all LEDs on).
+   * Only keep DR1 across a watchdog reset; clear it after any other reset.
+   * Reset flags are left alone: the bootloader reads them too. */
+  if(__HAL_RCC_GET_FLAG(RCC_FLAG_IWDG1RST) == RESET &&
+     __HAL_RCC_GET_FLAG(RCC_FLAG_WWDG1RST) == RESET){
+    HAL_PWR_EnableBkUpAccess();
+    HAL_RTCEx_BKUPWrite(&hrtc, RTC_BKP_DR1, 0);
+  }
+#endif
+
   /* USER CODE END 2 */
 
   /* USER CODE BEGIN RTOS_MUTEX */
