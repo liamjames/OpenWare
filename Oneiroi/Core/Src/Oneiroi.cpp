@@ -8,6 +8,7 @@
 #include "OpenWareMidiControl.h"
 #include "Pin.h"
 #include "Storage.h"
+#include "ApplicationSettings.h"
 #include "MidiMessage.h"
 #include "cmsis_os.h"
 
@@ -828,6 +829,10 @@ void onLoop(void)
                 ledsOff();
                 setErrorStatus(NO_ERROR);
                 owl.setOperationMode(STARTUP_MODE);
+                // The patch may never have been loaded (e.g. bootstrap() refused to
+                // start it), in which case resetProgram() alone fails straight back
+                // into ERROR_MODE. No-op if the patch is already loaded.
+                program.loadProgram(settings.program_index);
                 program.resetProgram(false);
             }
         }
